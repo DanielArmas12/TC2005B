@@ -266,7 +266,6 @@ describe("TC2005B Module Tests", () => {
         });
     });
 
-/*
     describe("stats", () => {
         it("empty array", () => {
             deepStrictEqual(tc2005b.stats([]), [0, 0]);
@@ -319,6 +318,7 @@ describe("TC2005B Module Tests", () => {
         });
     });
 
+
     describe("sortDescending", () => {
         it("empty array", () => {
             deepStrictEqual(tc2005b.sortDescending([]), []);
@@ -348,5 +348,5 @@ describe("TC2005B Module Tests", () => {
             deepStrictEqual(tc2005b.sortDescending([15, 12, 9, 6, 3]), [15, 12, 9, 6, 3]);
         });
     });
-*/
+
 });

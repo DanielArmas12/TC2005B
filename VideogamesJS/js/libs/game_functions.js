@@ -20,10 +20,21 @@
 function boxOverlap(obj1, obj2) {
     // Declare legible names for the borders
     // TODO: define variables
+    const l1=(obj1.position.x-obj1.halfSize.x);
+    const l2=(obj2.position.x-obj2.halfSize.x);
+
+    const t1=(obj1.position.y-obj1.halfSize.y);
+    const t2=(obj2.position.y-obj2.halfSize.y);
+
+    const d1=(obj1.position.y+obj1.halfSize.y);
+    const d2=(obj2.position.y+obj2.halfSize.y);
+
+    const r1=(obj1.position.x+obj1.halfSize.x);
+    const r2=(obj2.position.x+obj2.halfSize.x);
 
     // Compare the values to determine if the boxes overlap
     // TODO: use the correct condition
-    return false;
+    return (l1<r2 && r1>l2 && t1<d2 && d1>t2);
 }
 
 /*
