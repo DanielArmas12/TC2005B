@@ -19,8 +19,9 @@ const box = {
     color: "red",
     size: 200,
     x: 0,
-    y: canvasHeight / 2,
-    direction: 1,
+    y: canvasHeight / 20,
+    directionX: 1,
+    directionY: 1,
     speed: 2.0,
 }
 
@@ -45,7 +46,14 @@ function drawScene() {
     ctx.fillRect(box.x, box.y, box.size, box.size);
 
     // Update the properties of the object
-    //box.x += box.speed * box.direction;
+    box.x += box.speed/4 * box.directionX;
+    box.y += box.speed/4 * box.directionY;
+    if (box.x +box.size>=canvasWidth|| box.x<=0){
+        box.directionX*=-1;
+    }
+    if (box.y +box.size>=canvasHeight|| box.y<=0){
+        box.directionY*=-1;
+    }
 
     // TODO: Make the box move in X and Y axis
     // TODO: Make the box bounce off the walls
