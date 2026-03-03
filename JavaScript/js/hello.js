@@ -1,25 +1,28 @@
 /*
 My first JavaScript program
 
-Gilberto Echeverria
+Daniel Armas
 2025-02-16
 */
 
 "use strict";
 
-console.log("Hello World!");
+console.log("Hello World");
 
 // Use 'let' to declare variables
-let name = "Gil";
-// Do not use 'var', to avoid possible problems
-var surname = "Echeverria";
-// Use 'const' to declare 
+let name = "Daniel";
+
+// Do not use 'var' to avoid possible problems
+var surname = "Armas";
+
+// Use 'const' to declare
 const school = "Tec";
 
 console.log(`Good job ${name}`);
+console.log(`Your surname is ${surname}`);
 
 function test(a, b) {
     return a + b;
 }
 
-console.log(test(4));
+console.log(test(1, 2));

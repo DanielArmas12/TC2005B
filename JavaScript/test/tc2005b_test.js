@@ -81,7 +81,6 @@ describe("TC2005B Module Tests", () => {
             deepStrictEqual(tc2005b.invertArray([3, 6, 9, 12, 15]), [15, 12, 9, 6, 3]);
         });
     });
-
     describe("invertArrayInplace", () => {
         it("empty array", () => {
             let test = [];
@@ -139,7 +138,6 @@ describe("TC2005B Module Tests", () => {
                 "Mexico Is Magnificent");
         });
     });
-
     describe("mcd", () => {
         it("zeros", () => {
             strictEqual(tc2005b.mcd(0, 0), 0);
@@ -320,6 +318,7 @@ describe("TC2005B Module Tests", () => {
             strictEqual(tc2005b.isPowerOf2(1024), true);
         });
     });
+
 
     describe("sortDescending", () => {
         it("empty array", () => {

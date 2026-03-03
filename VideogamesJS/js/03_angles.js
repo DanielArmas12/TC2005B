@@ -1,7 +1,7 @@
 /*
  * Simple animation on the HTML canvas
  *
- * Gilberto Echeverria
+ * Daniel Armas
  * 2025-02-19
  */
 
@@ -26,16 +26,13 @@ const box = {
     size: 50,
     x: canvasWidth / 2 - 25,
     y: canvasHeight / 2 - 25,
-}
+};
 
 function main() {
-    // Get a reference to the object with id 'canvas' in the page
-    const canvas = document.getElementById('canvas');
-    // Resize the element
+    const canvas = document.getElementById("canvas");
     canvas.width = canvasWidth;
     canvas.height = canvasHeight;
-    // Get the context for drawing in 2D
-    ctx = canvas.getContext('2d');
+    ctx = canvas.getContext("2d");
 
     drawScene(0);
 }
@@ -43,40 +40,41 @@ function main() {
 function drawScene(newTime) {
     let deltaTime = newTime - oldTime;
     console.log(`Old: ${oldTime}, New: ${newTime}, Delta: ${deltaTime}`);
-    // Clean the canvas so we can draw everything again
+
+    // Clean the canvas
     ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
     drawAxes();
 
-    // Update the offset to rotate around the center
-    // TODO: Set different coordinates for the center of rotation
+    // Center of rotation
     let offsetX = canvasWidth / 2;
     let offsetY = canvasHeight / 2;
 
-
-    // Draw the axis
+    // Draw the box
     ctx.fillStyle = box.color;
     ctx.fillRect(box.x + offsetX, box.y + offsetY, box.size, box.size);
 
-    // Update vales for next frame, multiplying by the elapsed time
+    // Update position
     angle += 0.001 * deltaTime;
-    // TODO: Use mathematical functions to set the actual position of the object
     box.x = radius * Math.cos(angle);
     box.y = radius * Math.sin(angle);
 
-    // Update the starting time
     oldTime = newTime;
+
     requestAnimationFrame(drawScene);
 }
 
-// Draw the reference axes on the canvas
+// Draw reference axes
 function drawAxes() {
     ctx.beginPath();
+
     // X axis
     ctx.moveTo(0, canvasHeight / 2);
     ctx.lineTo(canvasWidth, canvasHeight / 2);
+
     // Y axis
     ctx.moveTo(canvasWidth / 2, 0);
     ctx.lineTo(canvasWidth / 2, canvasHeight);
+
     ctx.stroke();
 }
