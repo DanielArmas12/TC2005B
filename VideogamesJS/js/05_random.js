@@ -20,7 +20,7 @@ let game;
 // Variable to store the time at the previous frame
 let oldTime;
 
-let playerSpeed = 0.5;
+let playerSpeed = 1;
 
 // Class for the main character in the game
 class Player extends GameObject {
@@ -93,7 +93,7 @@ class Game {
         this.player = new Player(new Vector(canvasWidth / 2, canvasHeight / 2), 60, 60, "red");
 
         this.actors = [];
-        for (let i=0; i<10; i++) {
+        for (let i=0; i<15; i++) {
             this.addBox();
         }
     }
@@ -122,10 +122,10 @@ class Game {
     addBox() {
         // TODO: Use the randomRange function to make these values different
         // Create boxes with minimum size 50, and up to 50 pixels more
-        const size = 50;
+        const size = randomRange(50, 50);
         // Define a random position for the box, within the canvas
-        const posX = 60;
-        const posY = 70;
+        const posX = randomRange(canvasWidth - 50, 50);
+        const posY = randomRange(canvasHeight - 50, 50);
         const box = new GameObject(new Vector(posX, posY), size, size, "grey");
         // Set a property to indicate if the box should be destroyed or not
         box.destroy = false;
